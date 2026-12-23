@@ -441,4 +441,9 @@ document.addEventListener('livestat:session', (event) => {
     loaded = false; syncing = false; bootEpoch = -1; page = 'overview'; render();
   } else { render(); bootDashboard(); }
 });
+document.addEventListener('livestat:connection', (event) => {
+  if (event.detail.status === 'online' && event.detail.restored && window.LiveStatAPI?.session.authenticated) {
+    loadData().then(pollStatus).catch((error) => showError(error.message));
+  }
+});
 bootDashboard();
